@@ -1,0 +1,230 @@
+We run the Evolutionary Algorithm 3 times.
+
+File: kroA100.tsp
+========================================
+Population=50, Generations=200, Mutation=0.01, Crossover=OX
+----------------------------------------
+Best value: 72251.80122246651
+Worst value: 74462.27594520991
+Average value: 73587.41980056239
+========================================
+
+Population=50, Generations=200, Mutation=0.01, Crossover=PMX
+----------------------------------------
+Best value: 98981.04094718845
+Worst value: 104488.62915889293
+Average value: 101310.01124088212
+========================================
+
+Population=50, Generations=200, Mutation=0.02, Crossover=OX
+----------------------------------------
+Best value: 68625.25627483588
+Worst value: 73465.88633410296
+Average value: 71603.95538457308
+========================================
+
+Population=50, Generations=200, Mutation=0.02, Crossover=PMX
+----------------------------------------
+Best value: 96122.86773125808
+Worst value: 100204.15807889357
+Average value: 97505.39307011897
+========================================
+
+Population=50, Generations=500, Mutation=0.01, Crossover=OX
+----------------------------------------
+Best value: 44599.03218131984
+Worst value: 65994.972437051
+Average value: 55903.61336057453
+========================================
+
+Population=50, Generations=500, Mutation=0.01, Crossover=PMX
+----------------------------------------
+Best value: 79214.2388404953
+Worst value: 96051.22702394097
+Average value: 88286.4887855812
+========================================
+
+Population=50, Generations=500, Mutation=0.02, Crossover=OX
+----------------------------------------
+Best value: 52218.47561063329
+Worst value: 58136.11166551017
+Average value: 54287.82859257663
+========================================
+
+Population=50, Generations=500, Mutation=0.02, Crossover=PMX
+----------------------------------------
+Best value: 79547.8156601272
+Worst value: 89396.77734362017
+Average value: 84489.83432442269
+========================================
+
+Population=100, Generations=200, Mutation=0.01, Crossover=OX
+----------------------------------------
+Best value: 81225.80232248896
+Worst value: 88621.88366117817
+Average value: 84594.00898877768
+========================================
+
+Population=100, Generations=200, Mutation=0.01, Crossover=PMX
+----------------------------------------
+Best value: 91517.81552465912
+Worst value: 92766.72669693072
+Average value: 92013.62445175648
+========================================
+
+Population=100, Generations=200, Mutation=0.02, Crossover=OX
+----------------------------------------
+Best value: 75859.46887312538
+Worst value: 83113.14327700713
+Average value: 80431.95523714567
+========================================
+
+Population=100, Generations=200, Mutation=0.02, Crossover=PMX
+----------------------------------------
+Best value: 77627.88500457187
+Worst value: 80915.64460460476
+Average value: 79727.418061874
+========================================
+
+Population=100, Generations=500, Mutation=0.01, Crossover=OX
+----------------------------------------
+Best value: 62644.20723674219
+Worst value: 76266.29764163232
+Average value: 68967.94691455217
+========================================
+
+Population=100, Generations=500, Mutation=0.01, Crossover=PMX
+----------------------------------------
+Best value: 70821.6041141772
+Worst value: 83428.07126339755
+Average value: 77526.56225232642
+========================================
+
+Population=100, Generations=500, Mutation=0.02, Crossover=OX
+----------------------------------------
+Best value: 62726.51648965225
+Worst value: 77459.93038454637
+Average value: 71071.06036890544
+========================================
+
+Population=100, Generations=500, Mutation=0.02, Crossover=PMX
+----------------------------------------
+Best value: 69364.08621757844
+Worst value: 73246.03366140339
+Average value: 70721.91344764944
+========================================
+
+File: eil101.tsp
+========================================
+Population=50, Generations=200, Mutation=0.01, Crossover=OX
+----------------------------------------
+Best value: 1617.5197891884495
+Worst value: 1719.4140876666752
+Average value: 1654.7279122140092
+========================================
+
+Population=50, Generations=200, Mutation=0.01, Crossover=PMX
+----------------------------------------
+Best value: 1862.7124627305036
+Worst value: 2291.6438247840256
+Average value: 2133.886254495898
+========================================
+
+Population=50, Generations=200, Mutation=0.02, Crossover=OX
+----------------------------------------
+Best value: 1624.2463519644743
+Worst value: 1746.1838106890998
+Average value: 1671.0992063078256
+========================================
+
+Population=50, Generations=200, Mutation=0.02, Crossover=PMX
+----------------------------------------
+Best value: 1983.8394330482233
+Worst value: 2141.706899469741
+Average value: 2085.789552408811
+========================================
+
+Population=50, Generations=500, Mutation=0.01, Crossover=OX
+----------------------------------------
+Best value: 1215.8901011219916
+Worst value: 1454.1699718399339
+Average value: 1345.9777205894598
+========================================
+
+Population=50, Generations=500, Mutation=0.01, Crossover=PMX
+----------------------------------------
+Best value: 1985.679594174918
+Worst value: 2102.9244310995296
+Average value: 2033.9665863716798
+========================================
+
+Population=50, Generations=500, Mutation=0.02, Crossover=OX
+----------------------------------------
+Best value: 1268.2760356588956
+Worst value: 1350.4184047972788
+Average value: 1306.5068783852248
+========================================
+
+Population=50, Generations=500, Mutation=0.02, Crossover=PMX
+----------------------------------------
+Best value: 1840.0606600571057
+Worst value: 1925.176409209111
+Average value: 1877.9032019249605
+========================================
+
+Population=100, Generations=200, Mutation=0.01, Crossover=OX
+----------------------------------------
+Best value: 1725.108581476045
+Worst value: 1823.9703134583126
+Average value: 1759.6416360173007
+========================================
+
+Population=100, Generations=200, Mutation=0.01, Crossover=PMX
+----------------------------------------
+Best value: 1799.2785141054799
+Worst value: 1914.9567050052779
+Average value: 1858.4021856940792
+========================================
+
+Population=100, Generations=200, Mutation=0.02, Crossover=OX
+----------------------------------------
+Best value: 1789.117819909824
+Worst value: 1824.9504550658773
+Average value: 1807.7757465629177
+========================================
+
+Population=100, Generations=200, Mutation=0.02, Crossover=PMX
+----------------------------------------
+Best value: 1690.324424962122
+Worst value: 1851.17938716353
+Average value: 1790.836911726703
+========================================
+
+Population=100, Generations=500, Mutation=0.01, Crossover=OX
+----------------------------------------
+Best value: 1522.6680670374549
+Worst value: 1699.4773202160277
+Average value: 1595.625868841107
+========================================
+
+Population=100, Generations=500, Mutation=0.01, Crossover=PMX
+----------------------------------------
+Best value: 1593.5463507071859
+Worst value: 1771.2768611618264
+Average value: 1663.9372898726995                                   OOOOOOOOOOOO
+========================================
+
+Population=100, Generations=500, Mutation=0.02, Crossover=OX
+----------------------------------------
+Best value: 1476.0324864285462
+Worst value: 1586.7032892810746
+Average value: 1537.6090444016102
+========================================
+
+Population=100, Generations=500, Mutation=0.02, Crossover=PMX
+----------------------------------------
+Best value: 1539.9523875584148
+Worst value: 1652.1323108728636
+Average value: 1594.7061121206586
+========================================
+

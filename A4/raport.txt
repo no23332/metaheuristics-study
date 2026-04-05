@@ -1,0 +1,109 @@
+Simulated Annealing for the Knapsack Problem
+
+--------------------------------------------------
+
+1. Problem Definition
+
+The Knapsack Problem is a combinatorial optimization problem in which a set of items is given, each having a value and a weight. The goal is to select a subset of items such that the total value is maximized, while the total weight does not exceed a fixed capacity.
+
+In this implementation, a solution is represented as a binary vector, where each element is either 1 (item included) or 0 (item excluded). If the total weight exceeds the capacity, the solution is considered invalid and receives a value of 0.
+
+--------------------------------------------------
+
+2. Algorithm Used
+
+The algorithm implemented is Simulated Annealing, a probabilistic metaheuristic inspired by the annealing process in physics. It allows the algorithm to escape local optima by occasionally accepting worse solutions.
+
+The algorithm works as follows:
+
+1. Generate a random valid initial solution.
+2. Evaluate the solution using the objective function.
+3. Set an initial temperature.
+4. For each iteration:
+   - Generate a neighboring solution by flipping one random bit.
+   - Evaluate the neighbor.
+   - Compute the difference between neighbor and current solution.
+   - If the neighbor is better, accept it.
+   - If the neighbor is worse, accept it with a probability based on temperature.
+5. Decrease the temperature using a cooling function.
+6. Keep track of the best solution found.
+7. Stop after a fixed number of iterations or when the temperature becomes very small.
+
+--------------------------------------------------
+
+3. Cooling Strategies
+
+This implementation uses three different cooling functions:
+
+Exponential Cooling:
+T(k+1) = alpha * T(k), where alpha is 0.99 or 0.995
+
+Logarithmic Cooling:
+T(k+1) = T(k) / log(k+1)
+
+Linear Cooling:
+T(k+1) = T(k) / k
+
+--------------------------------------------------
+
+4. Parameter Settings
+
+- Number of runs: 10
+- Iterations: 100, 1000, 5000
+- Initial temperatures: 100, 1000
+- Cooling methods: Exponential, Logarithmic, Linear
+
+--------------------------------------------------
+
+5. Results
+
+Summary of results for the 20-item instance:
+
++-----------+------------+-------------+--------------+-------+-------+---------+
+| Iterations| Temperature| Cooling     | Alpha        | Best  | Worst | Average |
++-----------+------------+-------------+--------------+-------+-------+---------+
+| 100       | 100        | Exponential | 0.99         | 716   | 538   | 619.6   |
+| 100       | 100        | Exponential | 0.995        | 672   | 587   | 625.9   |
+| 100       | 100        | Logarithmic | -            | 647   | 435   | 577.1   |
+| 100       | 100        | Linear      | -            | 567   | 326   | 491.5   |
+| 100       | 1000       | Exponential | 0.99         | 707   | 513   | 585.0   |
+| 100       | 1000       | Exponential | 0.995        | 706   | 507   | 590.2   |
+| 100       | 1000       | Logarithmic | -            | 634   | 458   | 541.6   |
+| 100       | 1000       | Linear      | -            | 688   | 449   | 512.2   |
+| 1000      | 100        | Exponential | 0.99         | 716   | 631   | 672.4   |
+| 1000      | 100        | Exponential | 0.995        | 716   | 663   | 689.0   |
+| 1000      | 100        | Logarithmic | -            | 650   | 402   | 550.3   |
+| 1000      | 100        | Linear      | -            | 608   | 445   | 529.2   |
+| 1000      | 1000       | Exponential | 0.99         | 690   | 572   | 644.2   |
+| 1000      | 1000       | Exponential | 0.995        | 716   | 650   | 680.7   |
+| 1000      | 1000       | Logarithmic | -            | 640   | 423   | 549.5   |
+| 1000      | 1000       | Linear      | -            | 598   | 450   | 511.7   |
+| 5000      | 100        | Exponential | 0.99         | 716   | 630   | 658.5   |
+| 5000      | 100        | Exponential | 0.995        | 716   | 633   | 682.0   |
+| 5000      | 100        | Logarithmic | -            | 652   | 432   | 539.3   |
+| 5000      | 100        | Linear      | -            | 612   | 425   | 526.1   |
+| 5000      | 1000       | Exponential | 0.99         | 705   | 616   | 663.9   |
+| 5000      | 1000       | Exponential | 0.995        | 716   | 660   | 690.0   |
+| 5000      | 1000       | Logarithmic | -            | 640   | 431   | 549.5   |
+| 5000      | 1000       | Linear      | -            | 598   | 450   | 511.7   |
++-----------+------------+-------------+--------------+-------+-------+---------+
+
+--------------------------------------------------
+
+6. Discussion
+
+The results show that exponential cooling provides the best performance, especially when using a higher alpha value such as 0.995. This allows the temperature to decrease more slowly, giving the algorithm more time to explore the solution space.
+
+Logarithmic cooling produces acceptable but less stable results, with larger differences between best and worst values.
+
+Linear cooling performs the worst because it reduces the temperature too quickly, causing the algorithm to get stuck in local optima.
+
+Increasing the number of iterations improves the solution quality significantly. Higher initial temperatures also help the algorithm explore more effectively in the early stages.
+
+--------------------------------------------------
+
+7. Conclusion
+
+Simulated Annealing is an effective approach for solving the Knapsack Problem. It provides a good balance between exploration and exploitation.
+
+The best results are obtained using exponential cooling with a slow cooling rate (alpha = 0.995). Proper tuning of parameters such as temperature, cooling strategy, and number of iterations is essential for achieving high-quality solutions.

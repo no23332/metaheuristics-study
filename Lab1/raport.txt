@@ -1,0 +1,69 @@
+                Random Search for the Knapsack Problem
+
+1. Problem Definition
+
+The Knapsack Problem is a combinatorial optimization problem where a set of items with given
+weights and values must be selected to maximize total value while keeping the total weight under a
+specified capacity. A solution can be represented as a binary vector where 1 indicates that an item
+is included and 0 indicates it is not.
+
+
+2. Algorithm Used
+
+The algorithm implemented is Random Search. The method generates multiple random candidate
+solutions and evaluates them. The best valid solution (highest value without exceeding capacity) is
+kept.
+    -> Pseudocode:
+    RandomSearch(items, capacity, k)
+
+    best_solution ← null
+    best_value ← 0
+
+    for i ← 1 to k do
+
+        solution ← GenerateRandomSolution()
+
+        weight ← ComputeWeight(solution)
+        value ← ComputeValue(solution)
+
+        if weight ≤ capacity then
+            if value > best_value then
+                best_solution ← solution
+                best_value ← value
+            end if
+        end if
+
+    end for
+
+    return best_solution, best_value
+
+
+3. Parameter Setting   
+
+The main parameter tested is k, representing the number of random solutions generated. The
+following values were tested: 10, 100, 1000, 5000, and 10000. Each configuration was executed
+multiple times to evaluate performance.
+
+
+5. Discussion
+
+The experiments show that increasing k generally improves solution quality because more
+candidate solutions are explored. However, runtime also increases. Larger instances require larger
+k values due to the exponential growth of the search space.
+
+
+6. Conclusion
+
+Random search is simple and easy to implement but not guaranteed to find optimal solutions. It
+provides acceptable results for small problems but becomes less efficient as the problem size
+grows.
+
+
+Example Results Table
+Instance    k       Best    Worst   Average Value
+20 items    10      594     382     483.3
+20 items    100     669     591     618.3
+20 items    1000    695     631     655.5
+200 items   10      132058  126527  129003.7
+200 items   100     132576  130955  131701.7
+200 items   1000    133074  132258  132541.4

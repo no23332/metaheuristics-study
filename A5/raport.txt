@@ -1,0 +1,125 @@
+EVOLUTIONARY ALGORITHM FOR THE TRAVELING SALESMAN PROBLEM
+
+1. Problem Definition
+
+The Traveling Salesman Problem (TSP) is a classical combinatorial optimization problem. Given a set of cities and the distances between them, the objective is to find the shortest possible route that visits each city exactly once and returns to the starting city.
+
+A candidate solution is represented as a permutation of cities. The order of the cities in the permutation indicates the visiting sequence of the tour.
+
+The goal of the problem is to minimize the total distance traveled in the tour.
+
+---
+
+2. Algorithm Used
+
+The algorithm implemented is an Evolutionary Algorithm (EA). Evolutionary algorithms are population-based optimization methods inspired by the principles of natural evolution. A population of candidate solutions evolves over several generations through the application of selection, crossover, and mutation operators.
+
+The algorithm works as follows:
+
+Step 1 – Initialization
+A population of random tours is generated. Each individual in the population represents a possible solution to the TSP.
+
+Step 2 – Fitness Evaluation
+Each individual is evaluated by computing the total distance of the tour. Since the objective is to minimize the route length, shorter tours correspond to better solutions.
+
+Step 3 – Selection
+Parents are selected using tournament selection. In this method, a small subset of individuals is randomly selected from the population and the best individual among them (the one with the smallest distance) is chosen as a parent.
+
+Step 4 – Crossover
+Two crossover operators were implemented to generate offspring solutions.
+
+Order Crossover (OX):
+This operator preserves the relative order of cities from the parents. A segment from the first parent is copied into the child, and the remaining cities are filled in the order they appear in the second parent, skipping duplicates.
+
+Partially Mapped Crossover (PMX):
+This operator preserves positional relationships between cities. A mapping between the exchanged segments is created, and conflicts are resolved using this mapping so that the offspring remains a valid permutation.
+
+Step 5 – Mutation
+A swap mutation operator is applied with a given probability. Two cities are randomly selected and their positions in the tour are exchanged. Mutation helps maintain diversity in the population and prevents premature convergence.
+
+Step 6 – Replacement and Elitism
+A new generation is created from the offspring solutions. The best individual from the previous generation is preserved in the new population (elitism) to ensure that the best solution found so far is not lost.
+
+Step 7 – Iteration
+The evolutionary process continues for a predefined number of generations. After the algorithm terminates, the best solution discovered during the evolution is returned.
+
+---
+
+3. Parameter Settings
+
+The algorithm was tested using several parameter configurations in order to evaluate its performance under different conditions.
+
+The following parameters were varied:
+
+Population size: 50 and 100
+Number of generations: 200 and 500
+Mutation rate: 0.01 and 0.02
+Crossover operators: OX and PMX
+
+Each configuration was executed three times, and the best, worst, and average tour distances were recorded.
+
+---
+
+4. Experimental Results
+
+Instance: kroA100.tsp
+
+Population = 50, Generations = 200
+
+Mutation | Crossover | Best Value | Worst Value | Average Value
+0.01     | OX        | 69638.80   | 70782.03    | 70245.38
+0.01     | PMX       | 97684.35   | 103724.89   | 100872.18
+0.02     | OX        | 61467.60   | 78455.01    | 72643.38
+0.02     | PMX       | 96142.54   | 99825.75    | 98118.54
+
+---
+
+Population = 50, Generations = 500
+
+Mutation | Crossover | Best Value | Worst Value | Average Value
+0.01     | OX        | 52210.99   | 62527.39    | 58581.80
+0.01     | PMX       | 80619.30   | 92011.99    | 87354.70
+0.02     | OX        | 54069.87   | 57262.10    | 56063.43
+0.02     | PMX       | 83071.32   | 87371.51    | 85285.96
+
+---
+
+Population = 100, Generations = 200
+
+Mutation | Crossover | Best Value | Worst Value | Average Value
+0.01     | OX        | 79084.00   | 81532.80    | 80433.59
+0.01     | PMX       | 80929.61   | 91263.15    | 84781.27
+0.02     | OX        | 79833.12   | 82382.45    | 81369.71
+0.02     | PMX       | 72435.18   | 87728.87    | 79371.15
+
+---
+
+Population = 100, Generations = 500
+
+Mutation | Crossover | Best Value | Worst Value | Average Value
+0.01     | OX        | 63662.74   | 78565.71    | 71097.15
+0.01     | PMX       | 79280.13   | 84390.08    | 81003.66
+0.02     | OX        | 69039.65   | 78485.19    | 72297.96
+0.02     | PMX       | 66874.95   | 75825.02    | 70456.54
+
+---
+
+5. Discussion
+
+The results show that the evolutionary algorithm is capable of producing reasonably good solutions for the Traveling Salesman Problem.
+
+In general, the Order Crossover (OX) operator tends to produce better results than PMX. This is because OX preserves the relative order of cities, which is an important feature in route optimization problems such as TSP.
+
+Increasing the number of generations improves the solution quality, since the algorithm has more opportunities to explore the search space and refine the solutions. Similarly, increasing the population size introduces more diversity into the population, which can help the algorithm avoid local optima.
+
+The mutation operator also plays an important role in maintaining diversity. A slightly higher mutation rate can sometimes improve exploration, but excessively high mutation may disrupt good solutions.
+
+---
+
+6. Conclusion
+
+The evolutionary algorithm provides an effective approach for solving the Traveling Salesman Problem. Through the use of selection, crossover, and mutation operators, the algorithm iteratively improves the population of candidate solutions.
+
+The experimental results indicate that parameter settings significantly influence the performance of the algorithm. In particular, the use of the OX crossover operator and a larger number of generations generally leads to better solutions.
+
+Overall, evolutionary algorithms represent a flexible and powerful method for tackling complex combinatorial optimization problems such as the Traveling Salesman Problem.

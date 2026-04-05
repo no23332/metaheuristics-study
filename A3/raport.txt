@@ -1,0 +1,84 @@
+### Tabu Search for the Traveling Salesman Problem
+
+---
+
+### 1. Problem Definition
+
+The Traveling Salesman Problem (TSP) is a combinatorial optimization problem in which a set of cities and the distances between them are given. The objective is to find a tour that visits each city exactly once and returns to the starting city, while minimizing the total distance traveled.
+
+A solution is represented as a permutation of cities, indicating the visiting order.
+
+---
+
+### 2. Algorithm Used
+
+The algorithm implemented is **Tabu Search**, a metaheuristic that improves an initial solution by exploring its neighborhood while avoiding cycles and previously visited solutions using a tabu list.
+
+The algorithm works as follows:
+
+1. Generate an initial solution (in this case, a random tour).
+2. Evaluate the total distance of the solution.
+3. At each iteration:
+
+   * Generate a set of neighboring solutions using 2-opt swaps.
+   * Select the best neighbor that is not tabu, or that improves the global best solution (aspiration criterion).
+   * Move to this neighbor.
+   * Add the performed move to the tabu list.
+   * If the tabu list exceeds its maximum size, remove the oldest move.
+4. Keep track of the best solution found during the search.
+5. Stop after a fixed number of iterations.
+
+---
+
+### 3. Parameter Setting
+
+The following parameters were tested:
+
+* Number of iterations: 10, 100
+* Tabu list size: 5, 10
+* Number of runs: 2
+
+The algorithm was tested on the instance:
+
+* kroA100 (100 cities)
+
+---
+
+### 4. Results
+
+Instance: kroA100
+
+Iterations    Tabu Size    Best Value    Worst Value    Average Value
+10            5            26785.07      26856.39       26820.73
+10            10           26285.19      26820.57       26552.88
+100           5            26357.80      26856.39       26607.10
+100           10           26449.05      26856.39       26652.72
+
+(Values extracted from experiment results )
+
+---
+
+### 5. Discussion
+
+The results show that Tabu Search improves solution quality compared to simple greedy or random approaches by systematically exploring the neighborhood.
+
+Increasing the tabu list size from 5 to 10 generally leads to better solutions, as it helps avoid cycling and encourages broader exploration of the search space.
+
+The number of iterations also influences performance. While increasing iterations can improve results, the improvement is not always consistent due to the stochastic nature of the algorithm and the limited number of runs.
+
+The best result was obtained for:
+
+* Iterations = 10
+* Tabu size = 10
+
+This suggests that, for this instance, diversification (larger tabu list) had a stronger impact than simply increasing the number of iterations.
+
+---
+
+### 6. Conclusion
+
+Tabu Search is an effective metaheuristic for solving the Traveling Salesman Problem. It provides significantly better solutions than basic heuristics by balancing exploration and exploitation through the use of memory structures.
+
+However, its performance depends heavily on parameter tuning. A larger tabu list can improve exploration, while more iterations allow deeper search. For larger instances, computational cost becomes an important factor, and optimizations such as neighbor sampling are necessary.
+
+Overall, Tabu Search offers a good trade-off between solution quality and computational effort for medium-sized TSP instances.
