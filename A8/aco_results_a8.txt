@@ -1,0 +1,179 @@
+
+File: berlin52.tsp
+----------------------------------------------------------------------------------------------------
+For n_ants=10, n_iterations=10, beta=2, rho=0.1, q0=0.7:
+	Run 1 - tour length: 9904.72
+	Run 2 - tour length: 9007.89
+	Run 3 - tour length: 9737.96
+	Run 4 - tour length: 9548.08
+	Run 5 - tour length: 9515.25
+Shortest tour length: 9007.89
+Average tour length: 9542.78
+Longest tour length: 9904.72
+Best tour: [47, 26, 27, 13, 14, 52, 11, 51, 12, 25, 4, 6, 5, 38, 40, 37, 39, 36, 44, 34, 35, 1, 22, 32, 49, 18, 31, 21, 20, 50, 23, 24, 48, 15, 46, 16, 29, 30, 42, 7, 2, 17, 3, 45, 19, 41, 8, 10, 9, 43, 33, 28]
+
+For n_ants=10, n_iterations=10, beta=2, rho=0.1, q0=0.9:
+	Run 1 - tour length: 8785.52
+	Run 2 - tour length: 8553.04
+	Run 3 - tour length: 8627.50
+	Run 4 - tour length: 8716.09
+	Run 5 - tour length: 8727.94
+Shortest tour length: 8553.04
+Average tour length: 8682.02
+Longest tour length: 8785.52
+Best tour: [51, 12, 28, 27, 26, 47, 13, 14, 52, 11, 25, 4, 6, 5, 15, 38, 40, 37, 39, 36, 35, 34, 44, 46, 48, 24, 49, 32, 1, 22, 31, 18, 3, 17, 21, 23, 20, 50, 16, 29, 30, 42, 7, 2, 45, 19, 41, 8, 9, 10, 43, 33]
+
+For n_ants=10, n_iterations=10, beta=2, rho=0.3, q0=0.7:
+	Run 1 - tour length: 9693.39
+	Run 2 - tour length: 9306.18
+	Run 3 - tour length: 8394.26
+	Run 4 - tour length: 9435.07
+	Run 5 - tour length: 9748.66
+Shortest tour length: 8394.26
+Average tour length: 9315.51
+Longest tour length: 9748.66
+Best tour: [15, 5, 24, 48, 38, 37, 40, 39, 36, 35, 34, 44, 29, 50, 20, 23, 22, 1, 49, 32, 45, 19, 41, 8, 10, 9, 3, 18, 31, 21, 17, 42, 2, 7, 30, 16, 46, 6, 4, 25, 12, 28, 27, 26, 47, 14, 13, 52, 11, 51, 33, 43]
+
+For n_ants=10, n_iterations=10, beta=2, rho=0.3, q0=0.9:
+	Run 1 - tour length: 9016.64
+	Run 2 - tour length: 8708.23
+	Run 3 - tour length: 8345.06
+	Run 4 - tour length: 9054.16
+	Run 5 - tour length: 8759.99
+Shortest tour length: 8345.06
+Average tour length: 8776.81
+Longest tour length: 9054.16
+Best tour: [43, 15, 5, 24, 48, 38, 37, 40, 39, 36, 35, 34, 44, 16, 50, 20, 23, 31, 18, 22, 1, 49, 32, 45, 19, 41, 8, 10, 9, 3, 17, 21, 42, 7, 2, 30, 29, 46, 6, 4, 25, 28, 27, 26, 47, 14, 13, 52, 11, 51, 12, 33]
+
+For n_ants=10, n_iterations=10, beta=5, rho=0.1, q0=0.7:
+	Run 1 - tour length: 8235.21
+	Run 2 - tour length: 8334.71
+	Run 3 - tour length: 8090.08
+	Run 4 - tour length: 8040.07
+	Run 5 - tour length: 8435.61
+Shortest tour length: 8040.07
+Average tour length: 8227.14
+Longest tour length: 8435.61
+Best tour: [30, 29, 50, 20, 23, 31, 18, 22, 1, 49, 32, 36, 35, 34, 39, 40, 37, 38, 48, 24, 5, 15, 6, 4, 25, 16, 44, 46, 12, 28, 27, 26, 47, 13, 14, 52, 11, 51, 33, 43, 10, 9, 8, 41, 19, 45, 3, 17, 21, 42, 7, 2]
+
+For n_ants=10, n_iterations=10, beta=5, rho=0.1, q0=0.9:
+	Run 1 - tour length: 8207.61
+	Run 2 - tour length: 8394.89
+	Run 3 - tour length: 8335.87
+	Run 4 - tour length: 8182.49
+	Run 5 - tour length: 8207.91
+Shortest tour length: 8182.49
+Average tour length: 8265.75
+Longest tour length: 8394.89
+Best tour: [40, 38, 37, 39, 36, 35, 34, 44, 46, 48, 24, 5, 15, 6, 4, 25, 12, 28, 27, 26, 47, 14, 13, 52, 11, 51, 33, 43, 10, 9, 8, 41, 19, 45, 32, 49, 1, 22, 31, 18, 3, 17, 21, 23, 20, 50, 16, 29, 30, 42, 7, 2]
+
+For n_ants=10, n_iterations=10, beta=5, rho=0.3, q0=0.7:
+	Run 1 - tour length: 8624.70
+	Run 2 - tour length: 8070.62
+	Run 3 - tour length: 8746.28
+	Run 4 - tour length: 8513.32
+	Run 5 - tour length: 8804.24
+Shortest tour length: 8070.62
+Average tour length: 8551.83
+Longest tour length: 8804.24
+Best tour: [21, 31, 18, 22, 1, 49, 32, 39, 36, 35, 34, 37, 40, 38, 48, 24, 5, 15, 6, 4, 25, 12, 28, 27, 26, 47, 13, 14, 52, 11, 51, 33, 43, 10, 9, 8, 41, 19, 45, 3, 17, 23, 20, 50, 16, 44, 46, 29, 30, 42, 7, 2]
+
+For n_ants=10, n_iterations=10, beta=5, rho=0.3, q0=0.9:
+	Run 1 - tour length: 8039.89
+	Run 2 - tour length: 8560.75
+	Run 3 - tour length: 8512.02
+	Run 4 - tour length: 8564.36
+	Run 5 - tour length: 8585.26
+Shortest tour length: 8039.89
+Average tour length: 8452.46
+Longest tour length: 8585.26
+Best tour: [21, 31, 18, 22, 1, 49, 32, 36, 35, 34, 39, 40, 38, 37, 48, 24, 5, 15, 6, 4, 25, 12, 28, 27, 26, 47, 13, 14, 52, 11, 51, 33, 43, 10, 9, 8, 41, 19, 45, 3, 17, 23, 20, 50, 16, 44, 46, 29, 30, 42, 7, 2]
+
+For n_ants=20, n_iterations=10, beta=2, rho=0.1, q0=0.7:
+	Run 1 - tour length: 9092.29
+	Run 2 - tour length: 8988.11
+	Run 3 - tour length: 9103.10
+	Run 4 - tour length: 9208.67
+	Run 5 - tour length: 9464.40
+Shortest tour length: 8988.11
+Average tour length: 9171.31
+Longest tour length: 9464.40
+Best tour: [7, 2, 42, 21, 18, 31, 22, 1, 49, 32, 36, 35, 34, 39, 40, 38, 5, 15, 6, 24, 48, 37, 44, 46, 16, 50, 20, 23, 30, 29, 25, 51, 12, 28, 27, 13, 26, 47, 14, 52, 11, 4, 43, 33, 10, 9, 41, 8, 19, 45, 3, 17]
+
+For n_ants=20, n_iterations=10, beta=2, rho=0.1, q0=0.9:
+	Run 1 - tour length: 8390.79
+	Run 2 - tour length: 8264.26
+	Run 3 - tour length: 8263.96
+	Run 4 - tour length: 7890.98
+	Run 5 - tour length: 8254.89
+Shortest tour length: 7890.98
+Average tour length: 8212.97
+Longest tour length: 8390.79
+Best tour: [40, 38, 37, 39, 36, 35, 34, 44, 46, 48, 24, 5, 15, 6, 4, 25, 12, 28, 27, 26, 47, 13, 14, 52, 11, 51, 33, 43, 10, 9, 8, 41, 19, 45, 32, 49, 1, 22, 31, 18, 3, 17, 21, 42, 7, 2, 30, 23, 20, 50, 16, 29]
+
+For n_ants=20, n_iterations=10, beta=2, rho=0.3, q0=0.7:
+	Run 1 - tour length: 9141.04
+	Run 2 - tour length: 9700.66
+	Run 3 - tour length: 9207.83
+	Run 4 - tour length: 9173.89
+	Run 5 - tour length: 9167.21
+Shortest tour length: 9141.04
+Average tour length: 9278.12
+Longest tour length: 9700.66
+Best tour: [21, 31, 18, 22, 1, 49, 32, 35, 36, 34, 39, 40, 37, 38, 24, 48, 5, 4, 6, 15, 25, 46, 44, 16, 50, 20, 23, 30, 2, 7, 42, 17, 3, 19, 45, 41, 8, 9, 10, 43, 33, 12, 51, 11, 27, 28, 26, 47, 14, 13, 52, 29]
+
+For n_ants=20, n_iterations=10, beta=2, rho=0.3, q0=0.9:
+	Run 1 - tour length: 8707.49
+	Run 2 - tour length: 8720.35
+	Run 3 - tour length: 8302.65
+	Run 4 - tour length: 8738.98
+	Run 5 - tour length: 8749.50
+Shortest tour length: 8302.65
+Average tour length: 8643.79
+Longest tour length: 8749.50
+Best tour: [48, 40, 38, 37, 39, 36, 35, 34, 44, 46, 24, 5, 15, 6, 4, 25, 12, 28, 27, 26, 47, 13, 14, 52, 11, 51, 33, 43, 10, 9, 8, 41, 19, 45, 32, 49, 1, 22, 31, 18, 3, 17, 21, 23, 20, 50, 16, 29, 30, 42, 7, 2]
+
+For n_ants=20, n_iterations=10, beta=5, rho=0.1, q0=0.7:
+	Run 1 - tour length: 7774.48
+	Run 2 - tour length: 8388.76
+	Run 3 - tour length: 8177.00
+	Run 4 - tour length: 8127.75
+	Run 5 - tour length: 8132.93
+Shortest tour length: 7774.48
+Average tour length: 8120.18
+Longest tour length: 8388.76
+Best tour: [30, 23, 20, 50, 29, 16, 44, 34, 35, 36, 39, 40, 38, 37, 4, 5, 15, 6, 24, 48, 46, 25, 12, 28, 27, 26, 47, 13, 14, 52, 11, 51, 33, 43, 10, 9, 8, 41, 19, 45, 32, 49, 1, 22, 31, 18, 3, 17, 21, 42, 7, 2]
+
+For n_ants=20, n_iterations=10, beta=5, rho=0.1, q0=0.9:
+	Run 1 - tour length: 8093.35
+	Run 2 - tour length: 8159.59
+	Run 3 - tour length: 8134.19
+	Run 4 - tour length: 8093.35
+	Run 5 - tour length: 8401.87
+Shortest tour length: 8093.35
+Average tour length: 8176.47
+Longest tour length: 8401.87
+Best tour: [46, 44, 34, 35, 36, 39, 40, 38, 37, 48, 24, 5, 15, 6, 4, 25, 12, 28, 27, 26, 47, 13, 14, 52, 11, 51, 33, 43, 10, 9, 8, 41, 19, 45, 32, 49, 1, 22, 31, 18, 3, 17, 21, 23, 20, 50, 16, 29, 30, 42, 7, 2]
+
+For n_ants=20, n_iterations=10, beta=5, rho=0.3, q0=0.7:
+	Run 1 - tour length: 8478.83
+	Run 2 - tour length: 8327.99
+	Run 3 - tour length: 8495.43
+	Run 4 - tour length: 8182.19
+	Run 5 - tour length: 8624.77
+Shortest tour length: 8182.19
+Average tour length: 8421.84
+Longest tour length: 8624.77
+Best tour: [40, 38, 37, 39, 36, 35, 34, 44, 46, 48, 24, 5, 15, 6, 4, 25, 12, 28, 27, 26, 47, 13, 14, 52, 11, 51, 33, 43, 10, 9, 8, 41, 19, 45, 32, 49, 1, 22, 31, 18, 3, 17, 21, 23, 20, 50, 16, 29, 30, 42, 7, 2]
+
+For n_ants=20, n_iterations=10, beta=5, rho=0.3, q0=0.9:
+	Run 1 - tour length: 8246.99
+	Run 2 - tour length: 8052.64
+	Run 3 - tour length: 8279.27
+	Run 4 - tour length: 8174.69
+	Run 5 - tour length: 8204.66
+Shortest tour length: 8052.64
+Average tour length: 8191.65
+Longest tour length: 8279.27
+Best tour: [40, 38, 37, 39, 36, 35, 34, 44, 46, 5, 15, 6, 24, 48, 4, 25, 12, 28, 27, 26, 47, 13, 14, 52, 11, 51, 33, 43, 10, 9, 8, 41, 19, 45, 32, 49, 1, 22, 31, 18, 3, 17, 21, 7, 2, 42, 30, 23, 20, 50, 16, 29]
+

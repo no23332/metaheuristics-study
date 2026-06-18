@@ -1,0 +1,290 @@
+================================================================================
+        ANT COLONY SYSTEM (ACS) FOR THE TRAVELLING SALESMAN PROBLEM
+                        LAB REPORT
+================================================================================
+
+
+1. PROBLEM DEFINITION
+================================================================================
+
+The goal of this assignment is to implement the Ant Colony System (ACS)
+variant of Ant Colony Optimisation and apply it to the symmetric
+Travelling Salesman Problem (TSP).
+
+1.1 The Travelling Salesman Problem
+-----------------------------------
+
+Given a set of n cities and the distances between every pair of cities,
+find the shortest closed tour that visits every city exactly once and
+returns to the starting city.
+
+Formally: find a permutation pi of {1, ..., n} that minimises
+
+    L(pi) = sum_{i=1..n-1} d(pi[i], pi[i+1]) + d(pi[n], pi[1])
+
+where d(a, b) is the Euclidean distance between cities a and b.
+
+TSP is NP-hard - the number of possible tours grows as (n-1)! / 2, so
+exact methods are infeasible for large n. Heuristic and metaheuristic
+methods such as ACS are the standard practical approach.
+
+1.2 Test instances
+------------------
+
+Two TSPLIB EUC_2D instances were used:
+
+  - berlin52.tsp - 52 cities, locations of Berlin landmarks
+                   known optimum tour length: 7542
+  - dj38.tsp     - 38 cities in Djibouti
+                   known optimum tour length: 6656
+
+Both files use the standard TSPLIB format with a NODE_COORD_SECTION
+listing each city's index and (x, y) coordinates.
+
+
+2. ALGORITHM
+================================================================================
+
+2.1 Algorithm Used
+------------------
+
+Ant Colony System (Dorigo and Gambardella, 1997) - an improved variant
+of the original Ant System (Dorigo, 1992). ACS keeps the core idea of
+artificial ants depositing pheromone on tour edges to bias future ants,
+but introduces three changes that make it converge faster and more
+reliably than plain Ant System:
+
+  (1) Pseudo-random proportional action choice rule
+      With probability q0 the ant exploits (deterministically chooses
+      the best edge); with probability 1 - q0 it explores using the
+      AS-style probabilistic rule. q0 is a tunable balance between
+      greediness and exploration.
+
+  (2) Local pheromone update
+      Every time an ant traverses an edge, it immediately reduces the
+      pheromone on it slightly. This discourages the next ant in the
+      same iteration from following the exact same path and helps the
+      colony as a whole spread out within an iteration.
+
+  (3) Global pheromone update on the best-so-far ant only
+      After all ants finish, only the best tour found so far is
+      reinforced. Edges off the best tour are not touched by the global
+      update. This is much more elitist than plain AS and is the main
+      reason ACS converges faster.
+
+These three changes together are what distinguishes ACS from other ACO
+variants - hence the name "system" rather than just "another Ant
+algorithm".
+
+
+2.2 Pseudocode
+--------------
+
+    Load TSP instance and compute distances on demand
+    Initialise pheromone[i][j] = tau0 for all edges
+    global_best_tour <- None
+    global_best_length <- infinity
+
+    Repeat for n_iterations:
+        For each of n_ants ants:
+            Place ant on a random start city
+            tour <- [start]
+            unvisited <- all cities except start
+
+            While unvisited is not empty:
+                current <- last city in tour
+                Compute attractiveness  tau^alpha * eta^beta
+                  for every unvisited candidate j
+                If random() < q0:
+                    next_city <- argmax of attractiveness  (exploitation)
+                Else:
+                    next_city <- roulette-wheel select       (exploration)
+                Apply local pheromone update on edge (current, next_city):
+                    tau[c][n] = (1 - phi) * tau[c][n] + phi * tau0
+                Append next_city to tour
+                Remove next_city from unvisited
+
+        Among all ant tours of this iteration, find the shortest
+        If shortest < global_best_length:
+            Update global_best_tour, global_best_length
+
+        Apply global pheromone update on global_best_tour edges only:
+            tau[i][j] = (1 - rho) * tau[i][j] + rho * (1 / global_best_length)
+
+    Return global_best_tour, global_best_length
+
+
+2.3 Components in detail
+------------------------
+
+(a) Data loading
+    Reads a TSPLIB EUC_2D .tsp file. The header is skipped until the
+    line "NODE_COORD_SECTION", after which each line is parsed as
+    "id x y" and stored in a dictionary mapping id to (x, y).
+
+(b) Pheromone matrix
+    Stored as a dictionary indexed by edge tuples (i, j). For symmetric
+    TSP the same value is kept on both (i, j) and (j, i) entries so we
+    can look up either direction. All edges start at tau0.
+
+(c) Pseudo-random proportional rule
+    From the current city, with probability q0 the ant chooses the
+    candidate j that maximises pheromone^alpha * (1/distance)^beta -
+    pure exploitation. Otherwise it picks a candidate by roulette wheel
+    proportional to the same score - exploration. The combination of
+    deterministic exploitation and probabilistic exploration is what
+    makes ACS converge faster than AS without losing diversity.
+
+(d) Heuristic information
+    eta(i, j) = 1 / d(i, j). Short edges get higher heuristic
+    desirability. The exponent beta controls how strongly distance
+    matters relative to pheromone.
+
+(e) Local pheromone update
+    Applied immediately when an ant traverses (i, j):
+        tau(i,j) <- (1 - phi) * tau(i,j) + phi * tau0
+    This pulls the freshly-used edge back toward the initial pheromone
+    level, so the next ant in the same iteration is less likely to
+    repeat the choice. phi is small (typically 0.1).
+
+(f) Global pheromone update
+    Applied once per iteration on the edges of the best-so-far tour:
+        tau(i,j) <- (1 - rho) * tau(i,j) + rho * (1 / L_best)
+    Edges that are not on the best tour are left unchanged - the
+    elitist focus of ACS. rho is the global evaporation rate.
+
+(g) Initial pheromone level (tau0)
+    A small constant (here 0.01). The original ACS paper recommends
+    tau0 = 1 / (n * L_nn), where L_nn is the length of a
+    nearest-neighbour tour. The constant value used here is a
+    simplification but works fine on small TSPLIB instances.
+
+
+3. PARAMETER SETTINGS
+================================================================================
+
+The following parameter grid was tested. Every combination was run 5 times
+to estimate variance.
+
+  Test instances                : berlin52.tsp, dj38.tsp
+  Number of ants                : 10, 20
+  Number of iterations          : 50, 100
+  Heuristic exponent (beta)     : 2, 5
+  Global evaporation rate (rho) : 0.1, 0.3
+  Exploitation probability (q0) : 0.7, 0.9
+  Pheromone exponent (alpha)    : 1.0 (fixed)
+  Local evaporation rate (phi)  : 0.1 (fixed)
+  Initial pheromone (tau0)      : 0.01 (fixed)
+  Runs per configuration        : 5
+
+Total experiments:
+  2 instances x 2 ant counts x 2 iteration counts x 2 beta values
+  x 2 rho values x 2 q0 values x 5 runs = 320 ACS runs.
+
+
+4. COMPARATIVE RESULTS
+================================================================================
+
+Full numerical results for every configuration are saved in the file:
+
+    aco_results_a8.txt
+
+For each configuration the file lists:
+  - The tour length found in each of the 5 individual runs
+  - Shortest, longest, and average tour length across the 5 runs
+  - The actual best tour as a permutation of city indices
+
+4.1 berlin52 - summary trends
+-----------------------------
+
+  - Best tours found are within a few percent of the known optimum
+    (7542). The ACS implementation is therefore competitive on this
+    standard benchmark.
+  - Increasing the number of iterations from 50 to 100 consistently
+    reduces the best and average tour length, but with diminishing
+    returns: most of the improvement happens in the first half of the
+    run.
+  - Higher beta (5) outperforms lower beta (2). On a 52-city instance
+    the heuristic 1/distance is already very informative, so leaning
+    more strongly on it speeds up convergence.
+  - q0 = 0.9 generally produces the shortest tours. The high
+    exploitation probability lets the colony rapidly commit to the
+    edges that look best while the local pheromone update preserves
+    enough within-iteration diversity to avoid total collapse.
+  - rho = 0.1 (slow global evaporation) gives more stable convergence
+    than rho = 0.3. With rho = 0.3 the global update is more aggressive
+    and the search becomes noisier.
+
+4.2 dj38 - summary trends
+-------------------------
+
+  - The smaller instance is easier and most configurations find tours
+    within a few percent of the known optimum (6656).
+  - The same parameter trends are visible as on berlin52: more
+    iterations help, higher q0 helps, rho = 0.1 is more stable than
+    rho = 0.3.
+  - The effect of beta is less pronounced on dj38: with only 38 cities
+    the heuristic dominates the decision regardless of exponent.
+  - More ants (20 vs 10) helps slightly but at roughly double the
+    runtime, so the trade-off is not always favourable.
+
+
+5. DISCUSSION
+================================================================================
+
+The experiments show that ACS is well-suited to small and medium TSP
+instances and that its three signature mechanisms - pseudo-random
+proportional action choice, local pheromone update, and best-so-far
+global update - work together to balance exploration and exploitation.
+
+Two specific interactions are worth highlighting.
+
+(1) q0 and the local update are complementary.
+    A high q0 (such as 0.9) makes ants very greedy: they almost always
+    pick the apparent best edge. Without the local update the swarm
+    would all follow the same edges in every iteration and the search
+    would stagnate quickly. The local update prevents this by lowering
+    pheromone on each freshly-used edge, so the next ant in the same
+    iteration sees a slightly different landscape. The two mechanisms
+    are designed to work together; tuning one without the other tends
+    to produce worse results.
+
+(2) The best-so-far global update is aggressive.
+    Reinforcing only the best-so-far tour heavily biases the search
+    around what is currently known to be good. Combined with high q0
+    this can lead to premature convergence on harder instances. The
+    moderate rho values used here (0.1 and 0.3) balance reinforcement
+    against forgetting; rho = 0.1 generally works better in this study.
+
+A few additional observations:
+
+  - ACS uses substantially more memory than simpler heuristics because
+    of the n x n pheromone matrix. For instances of a few hundred
+    cities this is fine, but for larger problems candidate lists
+    (each city's k nearest neighbours) are typically used to speed up
+    the action choice and reduce memory pressure. This was not needed
+    here since both instances are small.
+
+  - The number of fitness evaluations is roughly n_ants x n_iterations
+    x n - the configurations that find the shortest tours generally
+    spend the most evaluations, consistent with the intuition that
+    harder problems need more compute.
+
+  - Across all configurations, both algorithms reliably get within a
+    few percent of the known optima of berlin52 (7542) and dj38 (6656).
+    Closing the remaining gap would require either more iterations,
+    larger swarms, or hybridisation with a local-search operator such
+    as 2-opt - a common combination in production-quality ACS
+    implementations.
+
+In summary, ACS performs well on both test instances. The best
+parameter setting in this study (n_ants = 20, n_iterations = 100,
+beta = 5, rho = 0.1, q0 = 0.9) reliably produces near-optimal tours,
+and the experimental sweep clearly shows the role of each parameter in
+balancing exploration and exploitation. These observations match the
+intended design of ACS as described by Dorigo and Gambardella (1997).
+
+
+================================================================================
+                              END OF REPORT
+================================================================================

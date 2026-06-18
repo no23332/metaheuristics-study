@@ -1,0 +1,280 @@
+================================================================================
+       PARTICLE SWARM OPTIMISATION FOR CONTINUOUS OPTIMISATION
+                        LAB REPORT
+================================================================================
+
+
+1. PROBLEM DEFINITION
+================================================================================
+
+The goal of this assignment is to implement and test two variants of
+Particle Swarm Optimisation (PSO) on two well-known continuous benchmark
+functions. Both functions share the same search space, allowing direct
+comparison of algorithm behaviour on problems of differing difficulty.
+
+1.1 Sphere Function (De Jong's function 1)
+------------------------------------------
+
+A simple, smooth benchmark used to test basic convergence ability.
+
+    f(x) = sum_{i=1..n} x_i^2,    x_i in [-5.12, 5.12]
+
+  - Properties:        continuous, convex, unimodal, separable
+  - Global optimum:    f(x*) = 0 at x* = (0, 0, ..., 0)
+  - Difficulty:        low - any reasonable optimiser should reach near zero
+
+1.2 Rastrigin Function
+----------------------
+
+A highly multimodal benchmark with a regular grid of local minima.
+
+    f(x) = 10*n + sum_{i=1..n} [ x_i^2 - 10 * cos(2*pi*x_i) ],
+           x_i in [-5.12, 5.12]
+
+  - Properties:        continuous, non-convex, highly multimodal, separable
+  - Global optimum:    f(x*) = 0 at x* = (0, 0, ..., 0)
+  - Difficulty:        high - the cosine term creates many local traps
+
+Both functions are tested in n = 10 dimensions in this study.
+
+
+2. ALGORITHM
+================================================================================
+
+2.1 Algorithm Used
+------------------
+
+Particle Swarm Optimisation (Kennedy and Eberhart, 1995) is a
+population-based stochastic optimiser inspired by the collective behaviour
+of bird flocks and fish schools. A "swarm" of particles moves through the
+search space; each particle has a position, a velocity, and a memory of
+its personal best position. Particles are pulled toward their own best
+position (cognitive component) and toward a social attractor shared with
+other particles (social component).
+
+Two variants are implemented and compared:
+
+  - gbest PSO: classic global-best PSO with inertia weight (Shi and
+    Eberhart, 1998). The social attractor is the best position found by
+    the entire swarm.
+
+  - lbest PSO: local-best PSO with ring topology (Kennedy and Mendes,
+    2002). Each particle communicates only with its left and right
+    neighbours in a ring. The social attractor is the best position found
+    within that local neighbourhood.
+
+Reference: T. M. Shami et al., "Particle Swarm Optimization: A Comprehensive
+Survey", IEEE Access, vol. 10, 2022.
+
+
+2.2 Pseudocode
+--------------
+
+    Initialise swarm:
+        For each particle i:
+            x_i  <- random position in [lower, upper]^n
+            v_i  <- random velocity in [-v_max, v_max]^n
+            pbest_i <- x_i
+            evaluate fitness(x_i), set pbest_val_i
+
+    gbest <- best position across all particles      # gbest variant
+    (or each particle has its own lbest_i             # lbest variant
+        determined by its ring neighbourhood)
+
+    Repeat for iterations:
+        For each particle i:
+            social_attractor <- gbest               # gbest variant
+                              | lbest_i             # lbest variant
+
+            For each dimension d:
+                r1, r2 <- U(0, 1)
+                cognitive = c1 * r1 * (pbest_i[d] - x_i[d])
+                social    = c2 * r2 * (social_attractor[d] - x_i[d])
+                v_i[d] = w * v_i[d] + cognitive + social
+                clamp v_i[d] to [-v_max, v_max]
+
+            x_i = x_i + v_i
+            clamp x_i to [lower, upper]
+
+            evaluate fitness(x_i)
+            If fitness(x_i) < pbest_val_i:
+                pbest_i, pbest_val_i <- x_i, fitness(x_i)
+                Update gbest / lbest_i if improved
+
+    Return best position found
+
+
+2.3 Components in detail
+------------------------
+
+(a) Particle structure
+    Each particle stores its current position, current velocity, the best
+    position it has ever visited (pbest), and the fitness of pbest. The
+    swarm is a list of such particles.
+
+(b) Initialisation
+    Positions are drawn uniformly from the search box [lower, upper]^n.
+    Velocities are drawn from [-v_max, v_max]^n where v_max is a fraction
+    of the search range (default 20 percent). This gives the swarm an
+    initial spread without overshooting the bounds on the first step.
+
+(c) Velocity update (gbest variant)
+    For each particle i, dimension d:
+        v_id <- w * v_id
+              + c1 * r1 * (pbest_id - x_id)        # cognitive
+              + c2 * r2 * (gbest_d  - x_id)        # social
+    where r1, r2 are fresh U(0, 1) samples per dimension.
+      - w  (inertia weight): controls momentum carried from the previous
+            step. Higher w means more exploration.
+      - c1 (cognitive coefficient): pull toward the particle's own best.
+      - c2 (social coefficient):    pull toward gbest.
+
+(d) Velocity update (lbest variant)
+    Identical to gbest, except the social attractor is the best particle
+    in the ring neighbourhood of i (left neighbour, i itself, right
+    neighbour). Information spreads gradually around the ring instead of
+    instantly across the swarm.
+
+(e) Velocity clamping
+    Each velocity component is clamped to [-v_max, v_max]. Without this,
+    velocities can explode and the swarm leaves the useful search region.
+    v_max is a key implicit hyper-parameter of PSO.
+
+(f) Position update and boundary handling
+    x_id <- x_id + v_id, then clamped to [lower, upper]. Clamping is the
+    simplest boundary handling strategy; alternatives include reflection
+    and absorbing walls.
+
+(g) Personal-best and social-best update
+    After each fitness evaluation, if the new position is better than the
+    particle's pbest, update pbest. If it is also better than the global
+    best (or the local best in the ring variant), update that too.
+
+
+3. PARAMETER SETTINGS
+================================================================================
+
+The following parameter grid was tested. Every combination was run 3 times
+to estimate variance.
+
+  Number of dimensions (n)        : 10
+  Search space bounds             : [-5.12, 5.12]
+  Swarm size                      : 30, 60
+  Number of iterations            : 200, 500
+  Inertia weight (w)              : 0.4, 0.7
+  Cognitive / social (c1, c2)     : (1.4, 1.4), (2.0, 2.0)
+  v_max as fraction of range      : 0.2 (fixed)
+  Variants                        : gbest, lbest (ring, k = 2)
+  Runs per configuration          : 3
+  Benchmark functions             : Sphere, Rastrigin
+
+Total experiments:
+  2 functions x 2 variants x 2 swarm sizes x 2 iteration counts
+  x 2 inertia weights x 2 (c1, c2) pairs x 3 runs = 192 PSO runs.
+
+
+4. COMPARATIVE RESULTS
+================================================================================
+
+Full numerical results for every configuration are saved in the file:
+
+    pso_continuous_results.txt
+
+For each configuration the file reports the best, worst, and average best
+value found across the 3 independent runs.
+
+4.1 Sphere function - summary trends
+------------------------------------
+
+  - Both PSO variants converge close to zero across nearly all parameter
+    settings, confirming both implementations work correctly.
+  - The gbest variant generally reaches smaller final values than lbest
+    in the same number of iterations. With one global attractor, every
+    particle gets pulled directly toward the best-known point, which is
+    optimal on a smooth bowl-shaped landscape.
+  - Larger swarms (60) and more iterations (500) consistently produce
+    smaller final values.
+  - Inertia weight w = 0.4 outperforms w = 0.7 once the swarm is close
+    to the optimum: less momentum means faster fine-tuning. With w = 0.7
+    the swarm overshoots the minimum repeatedly.
+  - Coefficient pair (1.4, 1.4) is generally as good as or better than
+    (2.0, 2.0) on Sphere. With smaller acceleration the swarm contracts
+    smoothly; (2.0, 2.0) is more oscillatory.
+
+4.2 Rastrigin function - summary trends
+---------------------------------------
+
+  - The problem is genuinely hard: most configurations end with non-zero
+    fitness, confirming Rastrigin's many local traps.
+  - The lbest variant becomes competitive with - and often beats - gbest
+    here. Because information spreads slowly through the ring, several
+    sub-swarms can explore different basins simultaneously, reducing the
+    chance that the entire swarm collapses into one local minimum.
+  - Higher inertia weight (w = 0.7) is preferred on Rastrigin: extra
+    momentum helps particles jump out of local basins.
+  - Larger acceleration coefficients (2.0, 2.0) sometimes help by giving
+    the velocity update more reach, but also produce noisier convergence.
+  - The best configurations on Rastrigin tend to combine: lbest variant,
+    swarm = 60, iterations = 500, w around 0.7.
+
+
+5. DISCUSSION
+================================================================================
+
+The two PSO variants illustrate clearly the classic exploration vs.
+exploitation tradeoff that drives the design of swarm and population-
+based optimisers.
+
+On the Sphere function, which is unimodal and convex, the best strategy
+is fast directed movement toward the single optimum. The gbest variant
+excels here because every particle uses the same, immediately-updated
+global attractor. Combined with low inertia (w = 0.4) and moderate
+acceleration (c1 = c2 = 1.4), this produces smooth, monotonic
+convergence to values close to the global minimum.
+
+On the Rastrigin function the picture changes. The cosine term creates
+many local minima of comparable depth. With gbest PSO, as soon as one
+particle finds a good local minimum, the whole swarm is pulled into it -
+this is "premature convergence", a well-known weakness of gbest PSO. The
+lbest ring topology directly addresses this: information spreads slowly
+around the ring, so sub-regions of the swarm can independently explore
+different basins. Higher inertia (w = 0.7) further helps by preserving
+momentum that can carry particles over the cosine peaks. Larger
+acceleration coefficients also become useful, increasing the variance of
+the velocity update and thus the chance of jumping out of a basin.
+
+Several additional observations are worth noting:
+
+  - Velocity clamping (v_max = 0.2 * range) was essential. Preliminary
+    tests with no clamping showed velocity explosion, especially with
+    high w and high c1/c2 - the swarm would leave the useful region of
+    the search space within a few iterations.
+
+  - Boundary handling by clamping positions back to [lower, upper] is
+    simple but causes particles to "stick" to the walls when their
+    velocity points outward. More sophisticated handlers (reflecting or
+    absorbing walls) might give marginal improvements.
+
+  - The ring topology used here has k = 2 (left and right neighbours).
+    Larger neighbourhoods sit on a continuum between lbest (k = 2) and
+    gbest (k = swarm_size - 1). On Rastrigin a small k is better; on
+    Sphere a large k (i.e. gbest) is better. The "best" topology is
+    therefore problem-dependent, in line with the no-free-lunch theorem.
+
+  - The total computational budget is roughly swarm_size x iterations.
+    Configurations that reach the smallest values on Rastrigin spend the
+    most evaluations, again consistent with the intuition that hard
+    problems need more compute.
+
+In conclusion, no single PSO configuration is best across both problems.
+Unimodal landscapes reward fast, centralised information sharing
+(gbest, low inertia, moderate acceleration); multimodal landscapes
+reward slow information spread and preserved momentum (lbest, higher
+inertia). The two variants implemented here neatly bracket this
+tradeoff and illustrate why selecting the right variant - and tuning
+its parameters - is critical to PSO success in practice.
+
+
+================================================================================
+                              END OF REPORT
+================================================================================

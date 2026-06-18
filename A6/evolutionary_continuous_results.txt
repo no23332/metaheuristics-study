@@ -1,0 +1,456 @@
+Evolutionary Algorithm – Continuous Optimisation Results
+Number of runs per configuration: 3
+Number of dimensions: 10
+
+Function: Sphere Function  (bounds: [-5.12, 5.12])
+============================================================
+Population=50, Generations=200, Mutation Rate=0.1, Crossover=arithmetic, Mutation=gaussian
+------------------------------------------------------------
+Best value:    0.000044
+Worst value:   0.000099
+Average value: 0.000064
+============================================================
+
+Population=50, Generations=200, Mutation Rate=0.1, Crossover=arithmetic, Mutation=uniform
+------------------------------------------------------------
+Best value:    0.003204
+Worst value:   0.009796
+Average value: 0.005514
+============================================================
+
+Population=50, Generations=200, Mutation Rate=0.1, Crossover=blx, Mutation=gaussian
+------------------------------------------------------------
+Best value:    0.000683
+Worst value:   0.001205
+Average value: 0.001029
+============================================================
+
+Population=50, Generations=200, Mutation Rate=0.1, Crossover=blx, Mutation=uniform
+------------------------------------------------------------
+Best value:    0.022529
+Worst value:   0.064102
+Average value: 0.046534
+============================================================
+
+Population=50, Generations=200, Mutation Rate=0.3, Crossover=arithmetic, Mutation=gaussian
+------------------------------------------------------------
+Best value:    0.010053
+Worst value:   0.020413
+Average value: 0.014435
+============================================================
+
+Population=50, Generations=200, Mutation Rate=0.3, Crossover=arithmetic, Mutation=uniform
+------------------------------------------------------------
+Best value:    0.330105
+Worst value:   1.356762
+Average value: 0.842680
+============================================================
+
+Population=50, Generations=200, Mutation Rate=0.3, Crossover=blx, Mutation=gaussian
+------------------------------------------------------------
+Best value:    0.052245
+Worst value:   0.086617
+Average value: 0.070907
+============================================================
+
+Population=50, Generations=200, Mutation Rate=0.3, Crossover=blx, Mutation=uniform
+------------------------------------------------------------
+Best value:    0.346863
+Worst value:   1.483250
+Average value: 0.985052
+============================================================
+
+Population=50, Generations=500, Mutation Rate=0.1, Crossover=arithmetic, Mutation=gaussian
+------------------------------------------------------------
+Best value:    0.000007
+Worst value:   0.000018
+Average value: 0.000011
+============================================================
+
+Population=50, Generations=500, Mutation Rate=0.1, Crossover=arithmetic, Mutation=uniform
+------------------------------------------------------------
+Best value:    0.000409
+Worst value:   0.000487
+Average value: 0.000455
+============================================================
+
+Population=50, Generations=500, Mutation Rate=0.1, Crossover=blx, Mutation=gaussian
+------------------------------------------------------------
+Best value:    0.000517
+Worst value:   0.000780
+Average value: 0.000605
+============================================================
+
+Population=50, Generations=500, Mutation Rate=0.1, Crossover=blx, Mutation=uniform
+------------------------------------------------------------
+Best value:    0.009362
+Worst value:   0.040043
+Average value: 0.024987
+============================================================
+
+Population=50, Generations=500, Mutation Rate=0.3, Crossover=arithmetic, Mutation=gaussian
+------------------------------------------------------------
+Best value:    0.002315
+Worst value:   0.003833
+Average value: 0.003073
+============================================================
+
+Population=50, Generations=500, Mutation Rate=0.3, Crossover=arithmetic, Mutation=uniform
+------------------------------------------------------------
+Best value:    0.113590
+Worst value:   0.446504
+Average value: 0.232340
+============================================================
+
+Population=50, Generations=500, Mutation Rate=0.3, Crossover=blx, Mutation=gaussian
+------------------------------------------------------------
+Best value:    0.036814
+Worst value:   0.069847
+Average value: 0.051537
+============================================================
+
+Population=50, Generations=500, Mutation Rate=0.3, Crossover=blx, Mutation=uniform
+------------------------------------------------------------
+Best value:    1.440695
+Worst value:   1.744688
+Average value: 1.553213
+============================================================
+
+Population=100, Generations=200, Mutation Rate=0.1, Crossover=arithmetic, Mutation=gaussian
+------------------------------------------------------------
+Best value:    0.000022
+Worst value:   0.000113
+Average value: 0.000075
+============================================================
+
+Population=100, Generations=200, Mutation Rate=0.1, Crossover=arithmetic, Mutation=uniform
+------------------------------------------------------------
+Best value:    0.002258
+Worst value:   0.002786
+Average value: 0.002492
+============================================================
+
+Population=100, Generations=200, Mutation Rate=0.1, Crossover=blx, Mutation=gaussian
+------------------------------------------------------------
+Best value:    0.001190
+Worst value:   0.002501
+Average value: 0.002036
+============================================================
+
+Population=100, Generations=200, Mutation Rate=0.1, Crossover=blx, Mutation=uniform
+------------------------------------------------------------
+Best value:    0.042321
+Worst value:   0.109739
+Average value: 0.078045
+============================================================
+
+Population=100, Generations=200, Mutation Rate=0.3, Crossover=arithmetic, Mutation=gaussian
+------------------------------------------------------------
+Best value:    0.005066
+Worst value:   0.020097
+Average value: 0.011611
+============================================================
+
+Population=100, Generations=200, Mutation Rate=0.3, Crossover=arithmetic, Mutation=uniform
+------------------------------------------------------------
+Best value:    0.309411
+Worst value:   0.672807
+Average value: 0.486947
+============================================================
+
+Population=100, Generations=200, Mutation Rate=0.3, Crossover=blx, Mutation=gaussian
+------------------------------------------------------------
+Best value:    0.045349
+Worst value:   0.103822
+Average value: 0.076605
+============================================================
+
+Population=100, Generations=200, Mutation Rate=0.3, Crossover=blx, Mutation=uniform
+------------------------------------------------------------
+Best value:    1.497254
+Worst value:   3.598973
+Average value: 2.636643
+============================================================
+
+Population=100, Generations=500, Mutation Rate=0.1, Crossover=arithmetic, Mutation=gaussian
+------------------------------------------------------------
+Best value:    0.000006
+Worst value:   0.000008
+Average value: 0.000007
+============================================================
+
+Population=100, Generations=500, Mutation Rate=0.1, Crossover=arithmetic, Mutation=uniform
+------------------------------------------------------------
+Best value:    0.000158
+Worst value:   0.001189
+Average value: 0.000545
+============================================================
+
+Population=100, Generations=500, Mutation Rate=0.1, Crossover=blx, Mutation=gaussian
+------------------------------------------------------------
+Best value:    0.000919
+Worst value:   0.001530
+Average value: 0.001164
+============================================================
+
+Population=100, Generations=500, Mutation Rate=0.1, Crossover=blx, Mutation=uniform
+------------------------------------------------------------
+Best value:    0.009151
+Worst value:   0.070095
+Average value: 0.038891
+============================================================
+
+Population=100, Generations=500, Mutation Rate=0.3, Crossover=arithmetic, Mutation=gaussian
+------------------------------------------------------------
+Best value:    0.004064
+Worst value:   0.006501
+Average value: 0.005659
+============================================================
+
+Population=100, Generations=500, Mutation Rate=0.3, Crossover=arithmetic, Mutation=uniform
+------------------------------------------------------------
+Best value:    0.078836
+Worst value:   0.347215
+Average value: 0.209815
+============================================================
+
+Population=100, Generations=500, Mutation Rate=0.3, Crossover=blx, Mutation=gaussian
+------------------------------------------------------------
+Best value:    0.046288
+Worst value:   0.060847
+Average value: 0.053826
+============================================================
+
+Population=100, Generations=500, Mutation Rate=0.3, Crossover=blx, Mutation=uniform
+------------------------------------------------------------
+Best value:    1.710704
+Worst value:   1.947822
+Average value: 1.807316
+============================================================
+
+Function: Rastrigin Function  (bounds: [-5.12, 5.12])
+============================================================
+Population=50, Generations=200, Mutation Rate=0.1, Crossover=arithmetic, Mutation=gaussian
+------------------------------------------------------------
+Best value:    1.040398
+Worst value:   2.552239
+Average value: 1.895017
+============================================================
+
+Population=50, Generations=200, Mutation Rate=0.1, Crossover=arithmetic, Mutation=uniform
+------------------------------------------------------------
+Best value:    4.078379
+Worst value:   7.133275
+Average value: 5.114425
+============================================================
+
+Population=50, Generations=200, Mutation Rate=0.1, Crossover=blx, Mutation=gaussian
+------------------------------------------------------------
+Best value:    3.441355
+Worst value:   7.132324
+Average value: 5.677522
+============================================================
+
+Population=50, Generations=200, Mutation Rate=0.1, Crossover=blx, Mutation=uniform
+------------------------------------------------------------
+Best value:    10.671475
+Worst value:   31.134944
+Average value: 21.219909
+============================================================
+
+Population=50, Generations=200, Mutation Rate=0.3, Crossover=arithmetic, Mutation=gaussian
+------------------------------------------------------------
+Best value:    7.143193
+Worst value:   20.341899
+Average value: 11.784365
+============================================================
+
+Population=50, Generations=200, Mutation Rate=0.3, Crossover=arithmetic, Mutation=uniform
+------------------------------------------------------------
+Best value:    24.610011
+Worst value:   31.674441
+Average value: 29.151963
+============================================================
+
+Population=50, Generations=200, Mutation Rate=0.3, Crossover=blx, Mutation=gaussian
+------------------------------------------------------------
+Best value:    21.662958
+Worst value:   32.132464
+Average value: 27.625378
+============================================================
+
+Population=50, Generations=200, Mutation Rate=0.3, Crossover=blx, Mutation=uniform
+------------------------------------------------------------
+Best value:    44.414382
+Worst value:   52.652006
+Average value: 49.197851
+============================================================
+
+Population=50, Generations=500, Mutation Rate=0.1, Crossover=arithmetic, Mutation=gaussian
+------------------------------------------------------------
+Best value:    0.024334
+Worst value:   2.036447
+Average value: 0.762744
+============================================================
+
+Population=50, Generations=500, Mutation Rate=0.1, Crossover=arithmetic, Mutation=uniform
+------------------------------------------------------------
+Best value:    4.208865
+Worst value:   7.495832
+Average value: 5.367352
+============================================================
+
+Population=50, Generations=500, Mutation Rate=0.1, Crossover=blx, Mutation=gaussian
+------------------------------------------------------------
+Best value:    0.257300
+Worst value:   3.549363
+Average value: 2.029475
+============================================================
+
+Population=50, Generations=500, Mutation Rate=0.1, Crossover=blx, Mutation=uniform
+------------------------------------------------------------
+Best value:    5.243283
+Worst value:   15.237225
+Average value: 11.336317
+============================================================
+
+Population=50, Generations=500, Mutation Rate=0.3, Crossover=arithmetic, Mutation=gaussian
+------------------------------------------------------------
+Best value:    6.201993
+Worst value:   9.837678
+Average value: 8.437855
+============================================================
+
+Population=50, Generations=500, Mutation Rate=0.3, Crossover=arithmetic, Mutation=uniform
+------------------------------------------------------------
+Best value:    13.021848
+Worst value:   29.320308
+Average value: 23.731457
+============================================================
+
+Population=50, Generations=500, Mutation Rate=0.3, Crossover=blx, Mutation=gaussian
+------------------------------------------------------------
+Best value:    13.787364
+Worst value:   26.032414
+Average value: 18.799589
+============================================================
+
+Population=50, Generations=500, Mutation Rate=0.3, Crossover=blx, Mutation=uniform
+------------------------------------------------------------
+Best value:    27.499216
+Worst value:   39.612213
+Average value: 34.722033
+============================================================
+
+Population=100, Generations=200, Mutation Rate=0.1, Crossover=arithmetic, Mutation=gaussian
+------------------------------------------------------------
+Best value:    1.075164
+Worst value:   4.230180
+Average value: 2.999774
+============================================================
+
+Population=100, Generations=200, Mutation Rate=0.1, Crossover=arithmetic, Mutation=uniform
+------------------------------------------------------------
+Best value:    4.607778
+Worst value:   10.870480
+Average value: 7.799115
+============================================================
+
+Population=100, Generations=200, Mutation Rate=0.1, Crossover=blx, Mutation=gaussian
+------------------------------------------------------------
+Best value:    3.668319
+Worst value:   4.651429
+Average value: 4.287932
+============================================================
+
+Population=100, Generations=200, Mutation Rate=0.1, Crossover=blx, Mutation=uniform
+------------------------------------------------------------
+Best value:    26.756071
+Worst value:   28.199444
+Average value: 27.673032
+============================================================
+
+Population=100, Generations=200, Mutation Rate=0.3, Crossover=arithmetic, Mutation=gaussian
+------------------------------------------------------------
+Best value:    6.330216
+Worst value:   11.329674
+Average value: 8.860661
+============================================================
+
+Population=100, Generations=200, Mutation Rate=0.3, Crossover=arithmetic, Mutation=uniform
+------------------------------------------------------------
+Best value:    21.844707
+Worst value:   38.551931
+Average value: 32.080443
+============================================================
+
+Population=100, Generations=200, Mutation Rate=0.3, Crossover=blx, Mutation=gaussian
+------------------------------------------------------------
+Best value:    21.446347
+Worst value:   24.029384
+Average value: 22.455793
+============================================================
+
+Population=100, Generations=200, Mutation Rate=0.3, Crossover=blx, Mutation=uniform
+------------------------------------------------------------
+Best value:    45.489126
+Worst value:   52.653936
+Average value: 49.999275
+============================================================
+
+Population=100, Generations=500, Mutation Rate=0.1, Crossover=arithmetic, Mutation=gaussian
+------------------------------------------------------------
+Best value:    0.003511
+Worst value:   1.915949
+Average value: 1.094746
+============================================================
+
+Population=100, Generations=500, Mutation Rate=0.1, Crossover=arithmetic, Mutation=uniform
+------------------------------------------------------------
+Best value:    0.383910
+Worst value:   10.193479
+Average value: 4.638860
+============================================================
+
+Population=100, Generations=500, Mutation Rate=0.1, Crossover=blx, Mutation=gaussian
+------------------------------------------------------------
+Best value:    0.484504
+Worst value:   4.466506
+Average value: 2.113836
+============================================================
+
+Population=100, Generations=500, Mutation Rate=0.1, Crossover=blx, Mutation=uniform
+------------------------------------------------------------
+Best value:    19.285663
+Worst value:   23.705992
+Average value: 21.763637
+============================================================
+
+Population=100, Generations=500, Mutation Rate=0.3, Crossover=arithmetic, Mutation=gaussian
+------------------------------------------------------------
+Best value:    5.859805
+Worst value:   7.917648
+Average value: 6.825251
+============================================================
+
+Population=100, Generations=500, Mutation Rate=0.3, Crossover=arithmetic, Mutation=uniform
+------------------------------------------------------------
+Best value:    25.501431
+Worst value:   38.375970
+Average value: 29.797753
+============================================================
+
+Population=100, Generations=500, Mutation Rate=0.3, Crossover=blx, Mutation=gaussian
+------------------------------------------------------------
+Best value:    18.911090
+Worst value:   22.238353
+Average value: 20.787884
+============================================================
+
+Population=100, Generations=500, Mutation Rate=0.3, Crossover=blx, Mutation=uniform
+------------------------------------------------------------
+Best value:    27.287685
+Worst value:   40.462689
+Average value: 35.979485
+============================================================
+
